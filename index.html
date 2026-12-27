@@ -94,6 +94,18 @@
             </div>
           </div>
         </div>
+
+        <!-- 홈 하단: 내 단어장 바로가기 -->
+        <button type="button" onclick="openMyWordbook()" class="w-full bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl p-3.5 shadow-sm flex items-center justify-between transition">
+          <div class="flex items-center gap-2.5 text-left">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-base font-bold">★</span>
+            <div>
+              <p class="text-sm font-extrabold text-slate-800">내 단어장</p>
+              <p id="home-wordbook-count" class="text-[11px] text-slate-500">별표(☆)로 저장한 표현 모아보기 (0개)</p>
+            </div>
+          </div>
+          <span class="text-slate-400 font-bold text-sm">→</span>
+        </button>
       </section>
 
       <!-- [탭 2] 오늘의 수업 -->
@@ -126,12 +138,26 @@
 
       <!-- [탭 3] 단어·회화장 -->
       <section id="tab-vocab" class="hidden space-y-3">
-        <div class="flex gap-1.5 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100">
-          <button type="button" onclick="switchVocabSubtab('phonics')" id="vsub-phonics" class="flex-1 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white">글자·발음</button>
-          <button type="button" onclick="switchVocabSubtab('restaurant')" id="vsub-restaurant" class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-600">식당·와인</button>
-          <button type="button" onclick="switchVocabSubtab('survival')" id="vsub-survival" class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-600">생존 회화</button>
+        <div class="grid grid-cols-4 gap-1 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100">
+          <button type="button" onclick="switchVocabSubtab('phonics')" id="vsub-phonics" class="py-2 text-[11px] font-bold rounded-xl bg-emerald-600 text-white">글자·발음</button>
+          <button type="button" onclick="switchVocabSubtab('restaurant')" id="vsub-restaurant" class="py-2 text-[11px] font-bold rounded-xl text-slate-600">식당·와인</button>
+          <button type="button" onclick="switchVocabSubtab('hotel')" id="vsub-hotel" class="py-2 text-[11px] font-bold rounded-xl text-slate-600">호텔·숙소</button>
+          <button type="button" onclick="switchVocabSubtab('survival')" id="vsub-survival" class="py-2 text-[11px] font-bold rounded-xl text-slate-600">생존 회화</button>
         </div>
+        <p class="text-[11px] text-slate-500 px-1">외우기 어려운 표현은 오른쪽 <strong class="text-amber-500">☆</strong>를 눌러 <strong>홈 → 내 단어장</strong>에 담아두세요.</p>
         <div id="vocab-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- [보조 화면] 내 단어장 (홈에서 진입) -->
+      <section id="tab-wordbook" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-800">★ 내 단어장</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">외우지 못한 표현만 모아 언제든 다시 듣고 복습하세요.</p>
+          </div>
+          <button type="button" onclick="switchTab('home')" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl">홈으로</button>
+        </div>
+        <div id="wordbook-list" class="space-y-2.5"></div>
       </section>
 
       <!-- [탭 4] 17주 로드맵 -->
@@ -291,20 +317,80 @@
 
     const VOCAB_DATA = {
       phonics: [
-        { it: 'a / e / i / o / u', ko: '아 / 에 / 이 / 오 / 우', mean: '기본 모음 5개', tip: '이탈리아어는 모음 소리가 항상 일정해서 읽기 쉬워요.' },
-        { it: 'ch / gh', ko: '크 / 그', mean: 'h는 묵음!', tip: 'bruschetta(브루스케타), spaghetti(스파게티), funghi(풍기)' },
-        { it: 'gn / gli', ko: '뇨 / 리', mean: '부드러운 자음 조합', tip: 'gnocchi(뇨키), tagliatelle(탈리아텔레)' }
+        { it: 'A', ko: '아', mean: '모음 A (항상 맑은 [아])', tip: '예: acqua (아쿠아 · 물)' },
+        { it: 'E', ko: '에', mean: '모음 E (또박또박 [에])', tip: '예: espresso (에스프레소 · 에스프레소)' },
+        { it: 'I', ko: '이', mean: '모음 I (선명한 [이])', tip: '예: Italia (이탈리아 · 이탈리아)' },
+        { it: 'O', ko: '오', mean: '모음 O (동그랗게 [오])', tip: '예: olio (올리오 · 올리브 오일)' },
+        { it: 'U', ko: '우', mean: '모음 U (입술 내밀어 [우])', tip: '예: uno (우노 · 숫자 1)' },
+        { it: 'bruschetta', ko: '브루스케-타', mean: 'ch → [크] 발음 (h는 묵음)', tip: '브루쉐타(X) → 브루스케타(O)' },
+        { it: 'spaghetti', ko: '스파게-티', mean: 'gh → [그] 발음 (h는 묵음)', tip: 'tt에서 반 박자 쉬고 발음' },
+        { it: 'funghi', ko: '풍기', mean: '버섯 (gh → [그])', tip: '피자·파스타 메뉴판 단골 단어' },
+        { it: 'gnocchi', ko: '뇨-키', mean: 'gn → [뇨/냐] 발음', tip: '감자 수제비 파스타' },
+        { it: 'tagliatelle', ko: '탈리아테-레', mean: 'gli → 부드러운 [리]', tip: '납작한 생면 파스타' },
+        { it: 'prosciutto', ko: '프로슈-토', mean: 'sci → [슈/시] 발음', tip: '이탈리아 전통 생햄' },
+        { it: 'cappuccino', ko: '카-푸-치노', mean: '쌍자음 pp, cc 끊어 읽기', tip: '오전에 마시는 우유 거품 커피' },
+        { it: 'pizza', ko: '피-짜', mean: 'zz → [ㅊ/ㅉ] 길게 발음', tip: '화덕 피자는 pizza al forno' },
+        { it: 'gelato', ko: '젤라토', mean: 'g + e/i → [지/제] 발음', tip: '이탈리아 전통 아이스크림' },
+        { it: 'ciao', ko: '챠오', mean: 'c + i/e → [치/체] 발음', tip: '친근한 안녕 / 잘 가' },
+        { it: 'quattro', ko: '콰-트로', mean: 'qu → [쿠/콰] 발음', tip: '숫자 4 (4명: per quattro)' },
+        { it: 'zero', ko: '제로', mean: 'z → [즈/츠] 발음', tip: '숫자 0' },
+        { it: 'grazie', ko: '그라치에', mean: '감사합니다 (z → [치/츠])', tip: '스페인어 gracias와 구분!' }
       ],
       restaurant: [
-        { it: 'Antipasto / Primo / Secondo', ko: '안티파스토 / 프리모 / 세콘도', mean: '전채 / 파스타·리조또 / 메인 고기·생선', tip: '다 안 시키고 원하는 코스만 주문해도 괜찮아요.' },
-        { it: 'Un bicchiere di vino rosso', ko: '운 비키에레 디 비노 로쏘', mean: '레드 와인 한 잔', tip: '화이트는 vino bianco, 병은 una bottiglia' },
-        { it: 'Che cosa ci consiglia?', ko: '케 코자 치 콘실리아?', mean: '어떤 메뉴를 추천하시나요?', tip: '현지인 추천 메뉴 받을 때 최고!' },
-        { it: 'Senza cipolla, per favore.', ko: '센짜 치폴라, 페르 파보레.', mean: '양파 빼고 주세요.', tip: 'senza + 재료명으로 알레르기/기호 조절' }
+        { it: 'Antipasto', ko: '안티파스토', mean: '전채 요리 (애피타이저)', tip: '식사 시작을 여는 가벼운 요리' },
+        { it: 'Primo', ko: '프리모', mean: '첫 번째 메인 (파스타·리조또)', tip: '탄수화물 요리 코스' },
+        { it: 'Secondo', ko: '세콘도', mean: '두 번째 메인 (고기·생선)', tip: '다 안 시키고 Primo만 먹어도 OK!' },
+        { it: 'Contorno', ko: '콘토르노', mean: '사이드 디시 (채소·감자)', tip: 'Secondo와 곁들이는 반찬' },
+        { it: 'Dolce', ko: '돌체', mean: '디저트 (티라미수·젤라토)', tip: '달콤한 식사 마무리' },
+        { it: 'Acqua naturale', ko: '아쿠아 나투랄레', mean: '탄산 없는 일반 생수', tip: 'liscia(리샤)라고도 해요' },
+        { it: 'Acqua frizzante', ko: '아쿠아 프리짠테', mean: '탄산수', tip: '거품 있는 물' },
+        { it: 'Un bicchiere di vino rosso', ko: '운 비키에레 디 비노 로쏘', mean: '레드 와인 한 잔', tip: '스페인어 vino tinto와 구분!' },
+        { it: 'Un bicchiere di vino bianco', ko: '운 비키에레 디 비노 비앙코', mean: '화이트 와인 한 잔', tip: '병은 una bottiglia(우나 보틸리아)' },
+        { it: 'Il vino della casa', ko: '일 비노 델라 카자', mean: '하우스 와인', tip: '가성비 좋은 식당 대표 와인' },
+        { it: 'Avete un tavolo per due?', ko: '아베테 운 타볼로 페르 두에?', mean: '2명 자리 있나요?', tip: '3명 tre, 4명 quattro' },
+        { it: 'Vorrei prenotare per le otto.', ko: '보레이 프레노타레 페르 레 오토.', mean: '8시에 예약하고 싶어요.', tip: 'le sette(7시), le otto(8시)' },
+        { it: 'Posso vedere il menù?', ko: '포소 베데레 일 메뉴?', mean: '메뉴판 좀 볼 수 있을까요?', tip: '영어 메뉴: menù in inglese' },
+        { it: 'Che cosa ci consiglia?', ko: '케 코자 치 콘실리아?', mean: '어떤 메뉴를 추천하시나요?', tip: '식당 시그니처 메뉴 물어보기' },
+        { it: 'Senza cipolla, per favore.', ko: '센짜 치폴라, 페르 파보레.', mean: '양파 빼고 주세요.', tip: 'senza + 재료명 (빼기 요청)' },
+        { it: 'Sono allergico ai frutti di mare.', ko: '소노 알레르지코 아이 프루티 디 마레.', mean: '해산물 알레르기가 있어요.', tip: '여성: allergica' },
+        { it: 'Al sangue / Cottura media / Ben cotto', ko: '알 상궤 / 코투라 메디아 / 벤 코토', mean: '레어 / 미디엄 / 웰던', tip: '스테이크 굽기 요청' },
+        { it: 'Possiamo dividere?', ko: '포시아모 디비데레?', mean: '나눠 먹어도 될까요?', tip: '음식 셰어 요청할 때' },
+        { it: 'Buonissimo!', ko: '보니-시모!', mean: '정말 맛있어요!', tip: '직원·셰프에게 최고의 칭찬' },
+        { it: 'Un caffè espresso, per favore.', ko: '운 카페 에스프레소, 페르 파보레.', mean: '에스프레소 한 잔 주세요.', tip: '식후 커피 주문 필수 문장' },
+        { it: 'Il conto, per favore.', ko: '일 콘토, 페르 파보레.', mean: '계산서 주세요.', tip: '스페인어 La cuenta와 구분!' },
+        { it: 'La ricevuta, per favore.', ko: '라 리체부타, 페르 파보레.', mean: '영수증 주세요.', tip: '자릿세는 coperto(코페르토)' }
+      ],
+      hotel: [
+        { it: 'Ho una prenotazione.', ko: '오 우나 프레노타치오네.', mean: '예약했어요.', tip: '체크인 첫 마디로 완벽해요' },
+        { it: 'A che ora è la colazione?', ko: '아 케 오라 에 라 콜라치오네?', mean: '조식은 몇 시인가요?', tip: 'colazione = 아침 식사' },
+        { it: 'A che ora è il check-out?', ko: '아 케 오라 에 일 체크아웃?', mean: '체크아웃은 몇 시인가요?', tip: '짐 보관은 check-out 이후 요청' },
+        { it: 'Qual è la password del Wi-Fi?', ko: '콸 에 라 파스워드 델 와이파이?', mean: '와이파이 비밀번호가 뭐예요?', tip: '체크인할 때 바로 물어보기' },
+        { it: 'Posso lasciare i bagagli?', ko: '포소 라샤레 이 바갈리?', mean: '짐을 맡길 수 있나요?', tip: '체크인 전·체크아웃 후 필수' },
+        { it: 'Una camera silenziosa, per favore.', ko: '우나 카메라 실렌치오자, 페르 파보레.', mean: '조용한 방으로 부탁드려요.', tip: 'silenziosa = 조용한' },
+        { it: 'Una camera non fumatori.', ko: '우나 카메라 논 푸마토레.', mean: '금연 객실로 부탁해요.', tip: '비흡연자 필수 요청' },
+        { it: 'Vorrei un altro asciugamano.', ko: '보레이 운 알트로 아슈가마노.', mean: '수건 하나 더 주세요.', tip: 'asciugamano = 수건' },
+        { it: 'Vorrei un altro cuscino.', ko: '보레이 운 알트로 쿠시노.', mean: '베개 하나 더 주세요.', tip: 'cuscino = 베개' },
+        { it: 'L’aria condizionata non funziona.', ko: '라리아 콘디치오나타 논 푼치오나.', mean: '에어컨이 작동하지 않아요.', tip: 'non funziona = 고장났어요' },
+        { it: 'Non c’è acqua calda.', ko: '논 체 아쿠아 칼다.', mean: '뜨거운 물이 안 나와요.', tip: 'acqua calda = 온수' },
+        { it: 'Mi può consigliare un ristorante qui vicino?', ko: '미 푸오 콘실리아레 운 리스토란테 퀴 비치노?', mean: '이 근처 좋은 식당 추천해 주실래요?', tip: '로컬 맛집 얻는 꿀팁 문장' },
+        { it: 'Può chiamare un taxi?', ko: '푸오 키아마레 운 탁시?', mean: '택시 좀 불러주실 수 있나요?', tip: '공항·기차역 이동 시 유용' }
       ],
       survival: [
         { it: 'Scusi, parla inglese?', ko: '스쿠지, 파를라 잉글레제?', mean: '실례지만 영어 하세요?', tip: 'Scusi는 정중하게 말을 걸 때 필수!' },
         { it: 'Più lentamente, per favore.', ko: '피우 렌타멘테, 페르 파보레.', mean: '조금 더 천천히 말씀해 주세요.', tip: '못 알아들었을 때 바로 꺼내세요.' },
-        { it: 'Dov’è il bagno?', ko: '도베 일 바뇨?', mean: '화장실이 어디예요?', tip: 'Dov’è ~? (~가 어디 있나요?)' }
+        { it: 'Può ripetere, per favore?', ko: '푸오 리페테레, 페르 파보레?', mean: '다시 한 번 말씀해 주실래요?', tip: '안내를 놓쳤을 때' },
+        { it: 'Dov’è il bagno?', ko: '도베 일 바뇨?', mean: '화장실이 어디예요?', tip: 'Dov’è ~? (~가 어디 있나요?)' },
+        { it: 'Dov’è la stazione?', ko: '도베 라 스타치오네?', mean: '기차역이 어디예요?', tip: '지하철역: la metropolitana' },
+        { it: 'Quanto costa?', ko: '콴토 코스타?', mean: '얼마예요?', tip: '쇼핑·식당 가격 확인' },
+        { it: 'Posso pagare con carta?', ko: '포소 파가레 콘 카르타?', mean: '카드로 결제할 수 있나요?', tip: '현금은 in contanti' },
+        { it: 'Un biglietto per Roma, per favore.', ko: '운 빌리에토 페르 로마, 페르 파보레.', mean: '로마 가는 표 한 장 주세요.', tip: '기차·버스표 구매 만능 표현' },
+        { it: 'Andata e ritorno.', ko: '안다타 에 리토르노.', mean: '왕복이요.', tip: '편도는 solo andata' },
+        { it: 'Da quale binario parte?', ko: '다 콸레 비나리오 파르테?', mean: '몇 번 플랫폼에서 출발하나요?', tip: 'binario = 기차 승강장' },
+        { it: 'È lontano a piedi?', ko: '에 론타노 아 피에디?', mean: '걸어서 먼가요?', tip: 'a piedi = 도보로' },
+        { it: 'A destra / A sinistra / Sempre dritto', ko: '아 데스트라 / 아 시니스트라 / 셈프레 드리토', mean: '오른쪽 / 왼쪽 / 쭉 직진', tip: '길 안내 들을 때 핵심 3종' },
+        { it: 'Ha una taglia più grande / più piccola?', ko: '아 우나 탈리아 피우 그란데 / 피우 피콜라?', mean: '더 큰/작은 사이즈 있나요?', tip: '쇼핑 필수 표현' },
+        { it: 'Può fare una foto, per favore?', ko: '푸오 파레 우나 포토, 페르 파보레?', mean: '사진 한 장 찍어주실 수 있나요?', tip: '관광지 필수 부탁' },
+        { it: 'Ho perso il passaporto.', ko: '오 페르소 일 파사포르토.', mean: '여권을 잃어버렸어요.', tip: '휴대폰: il telefono, 지갑: il portafoglio' }
       ]
     };
 
@@ -340,10 +426,12 @@
     // ==============================
     const STORAGE_KEYS = {
       progress: 'it_progress_v3',
-      week1Days: 'it_week1_days_v3'
+      week1Days: 'it_week1_days_v3',
+      wordbook: 'it_wordbook_v1'
     };
     let completedWeeks = JSON.parse(localStorage.getItem(STORAGE_KEYS.progress) || '[]');
     let week1CompletedDays = JSON.parse(localStorage.getItem(STORAGE_KEYS.week1Days) || '[]');
+    let savedWordbook = JSON.parse(localStorage.getItem(STORAGE_KEYS.wordbook) || '[]');
     let activeLessonDay = 1;
     let currentVocabSub = 'phonics';
     let quizMode = 'all';
@@ -352,9 +440,6 @@
     let quizScore = 0;
     let quizAnswered = false;
 
-    // ==============================
-    // 3. 공통 유틸 (음성 TTS & 토스트)
-    // ==============================
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -366,24 +451,82 @@
       toastTimer = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, 2200);
+      }, 2000);
     }
 
-    function speakItalian(text, rate = 0.92) {
+    function pickItalianVoice() {
+      const voices = window.speechSynthesis ? (window.speechSynthesis.getVoices() || []) : [];
+      const itVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('it'));
+      if (!itVoices.length) return null;
+      const preferred = ['google', 'alice', 'federica', 'luca', 'elsa', 'enhanced', 'premium', 'siri'];
+      for (const kw of preferred) {
+        const found = itVoices.find(v => v.name && v.name.toLowerCase().includes(kw));
+        if (found) return found;
+      }
+      return itVoices[0];
+    }
+
+    function speakItalian(text, rate = 0.84) {
       try {
         if (!('speechSynthesis' in window)) {
           showToast('이 브라우저는 음성 읽기를 지원하지 않아요.');
           return;
         }
+        clearTimeout(seqTimer);
         window.speechSynthesis.cancel();
-        window.speechSynthesis.resume();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'it-IT';
-        utter.rate = rate;
-        const voices = window.speechSynthesis.getVoices();
-        const itVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('it'));
-        if (itVoice) utter.voice = itVoice;
-        window.speechSynthesis.speak(utter);
+        // iOS Safari 버그 방지: cancel() 직후 짧은 지연 뒤 speak() 실행
+        setTimeout(() => {
+          try {
+            window.speechSynthesis.resume();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'it-IT';
+            utter.rate = rate;
+            utter.pitch = 1.0;
+            utter.volume = 1.0;
+            const itVoice = pickItalianVoice();
+            if (itVoice) utter.voice = itVoice;
+            window.speechSynthesis.speak(utter);
+          } catch (err) {
+            showToast('무음 모드를 해제하고 다시 눌러보세요.');
+          }
+        }, 40);
+      } catch (e) {
+        showToast('무음 모드를 해제하고 다시 눌러보세요.');
+      }
+    }
+
+    let seqTimer = null;
+    function speakSequence(items, gapMs = 580, rate = 0.8) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('이 브라우저는 음성 읽기를 지원하지 않아요.');
+          return;
+        }
+        clearTimeout(seqTimer);
+        window.speechSynthesis.cancel();
+
+        const playAt = (index) => {
+          if (index >= items.length) return;
+          try {
+            window.speechSynthesis.resume();
+            const utter = new SpeechSynthesisUtterance(items[index]);
+            utter.lang = 'it-IT';
+            utter.rate = rate;
+            utter.pitch = 1.0;
+            utter.volume = 1.0;
+            const itVoice = pickItalianVoice();
+            if (itVoice) utter.voice = itVoice;
+            utter.onend = () => {
+              if (index + 1 < items.length) {
+                seqTimer = setTimeout(() => playAt(index + 1), gapMs);
+              }
+            };
+            window.speechSynthesis.speak(utter);
+          } catch (err) {
+            showToast('무음 모드를 해제하고 다시 눌러보세요.');
+          }
+        };
+        setTimeout(() => playAt(0), 40);
       } catch (e) {
         showToast('무음 모드를 해제하고 다시 눌러보세요.');
       }
@@ -417,11 +560,33 @@
           nav.classList.remove('text-emerald-700', 'font-bold');
         }
       });
+      const wb = document.getElementById('tab-wordbook');
+      if (wb) wb.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabId === 'home') renderHome();
       if (tabId === 'lesson') renderLesson();
       if (tabId === 'vocab') renderVocab();
       if (tabId === 'roadmap') renderRoadmap();
       if (tabId === 'quiz') startQuiz(quizMode);
+    }
+
+    function openMyWordbook() {
+      ['home', 'lesson', 'vocab', 'roadmap', 'quiz'].forEach(id => {
+        document.getElementById(`tab-${id}`).classList.add('hidden');
+        const nav = document.getElementById(`nav-${id}`);
+        if (nav) {
+          nav.classList.add('text-slate-400', 'font-semibold');
+          nav.classList.remove('text-emerald-700', 'font-bold');
+        }
+      });
+      const homeNav = document.getElementById('nav-home');
+      if (homeNav) {
+        homeNav.classList.remove('text-slate-400', 'font-semibold');
+        homeNav.classList.add('text-emerald-700', 'font-bold');
+      }
+      document.getElementById('tab-wordbook').classList.remove('hidden');
+      renderWordbook();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openLessonDay(day) {
@@ -464,6 +629,9 @@
       document.getElementById('home-day-status').textContent = week1CompletedDays.includes(info.day) ? '완료됨 ✓' : '학습 전';
       document.getElementById('home-lesson-title').textContent = info.fullTitle;
       document.getElementById('home-lesson-desc').textContent = info.desc;
+
+      const wbCount = document.getElementById('home-wordbook-count');
+      if (wbCount) wbCount.textContent = `별표(☆)로 저장한 표현 모아보기 (${savedWordbook.length}개)`;
     }
 
     // ==============================
@@ -504,7 +672,7 @@
             <div id="vowel-detail" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-slate-900">A [아] · acqua (아쿠아)</span>
-                <button type="button" onclick="speakItalian('a. acqua', 0.8)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
+                <button type="button" onclick="speakSequence(['a', 'acqua'], 600, 0.78)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
               </div>
               <p class="mt-1.5 text-[11px] leading-relaxed">뜻: <strong>물</strong> · ${VOWELS[0].tip}</p>
             </div>
@@ -582,13 +750,13 @@
 
     function playVowel(idx) {
       const v = VOWELS[idx];
-      speakItalian(`${v.char.toLowerCase()}. ${v.word}`, 0.78);
+      speakSequence([v.char.toLowerCase(), v.word], 600, 0.78);
       const box = document.getElementById('vowel-detail');
       if (box) {
         box.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-slate-900">${v.char} [${v.sound}] · ${v.word} (${v.pron})</span>
-            <button type="button" onclick="speakItalian('${v.char.toLowerCase()}. ${v.word}', 0.78)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
+            <button type="button" onclick="speakSequence(['${v.char.toLowerCase()}', '${v.word}'], 600, 0.78)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
           </div>
           <p class="mt-1.5 text-[11px] leading-relaxed">뜻: <strong>${v.meaning}</strong> · ${v.tip}</p>
         `;
@@ -636,33 +804,101 @@
     // ==============================
     function switchVocabSubtab(sub) {
       currentVocabSub = sub;
-      ['phonics', 'restaurant', 'survival'].forEach(s => {
+      ['phonics', 'restaurant', 'hotel', 'survival'].forEach(s => {
         const btn = document.getElementById(`vsub-${s}`);
+        if (!btn) return;
         if (s === sub) {
-          btn.className = 'flex-1 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white';
+          btn.className = 'py-2 text-[11px] font-bold rounded-xl bg-emerald-600 text-white';
         } else {
-          btn.className = 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-600';
+          btn.className = 'py-2 text-[11px] font-bold rounded-xl text-slate-600';
         }
       });
       renderVocab();
     }
 
+    function toggleWordbook(it, ko, mean, tip) {
+      const exists = savedWordbook.some(w => w.it === it);
+      if (exists) {
+        savedWordbook = savedWordbook.filter(w => w.it !== it);
+        showToast('내 단어장에서 제거했어요.');
+      } else {
+        savedWordbook.unshift({ it, ko, mean, tip });
+        showToast('내 단어장에 저장했어요! ★');
+      }
+      localStorage.setItem(STORAGE_KEYS.wordbook, JSON.stringify(savedWordbook));
+      renderVocab();
+      renderWordbook();
+      renderHome();
+    }
+
     function renderVocab() {
       const list = document.getElementById('vocab-list');
       const items = VOCAB_DATA[currentVocabSub] || [];
-      list.innerHTML = items.map(item => `
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-sm font-extrabold text-slate-900">${item.it}</p>
-              <p class="text-xs font-semibold text-emerald-700 mt-0.5">${item.ko}</p>
+      list.innerHTML = items.map(item => {
+        const saved = savedWordbook.some(w => w.it === item.it);
+        const safeIt = item.it.replace(/'/g, "\\'");
+        const safeKo = item.ko.replace(/'/g, "\\'");
+        const safeMean = item.mean.replace(/'/g, "\\'");
+        const safeTip = item.tip.replace(/'/g, "\\'");
+        return `
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">${item.it}</p>
+                <p class="text-xs font-semibold text-emerald-700 mt-0.5">${item.ko}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleWordbook('${safeIt}', '${safeKo}', '${safeMean}', '${safeTip}')"
+                  class="text-sm px-2.5 py-1.5 rounded-lg border font-bold transition ${saved ? 'bg-amber-100 border-amber-300 text-amber-600' : 'bg-slate-50 border-slate-200 text-slate-400'}">
+                  ${saved ? '★' : '☆'}
+                </button>
+                <button type="button" onclick="speakItalian('${safeIt}', 0.82)" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">🔊</button>
+              </div>
             </div>
-            <button type="button" onclick="speakItalian('${item.it.replace(/'/g, "\\'")}', 0.85)" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">🔊</button>
+            <p class="text-xs font-bold text-slate-700 mt-1.5">${item.mean}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${item.tip}</p>
           </div>
-          <p class="text-xs font-bold text-slate-700 mt-1.5">${item.mean}</p>
-          <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${item.tip}</p>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    function renderWordbook() {
+      const list = document.getElementById('wordbook-list');
+      if (!list) return;
+      if (!savedWordbook.length) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center border border-slate-100 shadow-sm">
+            <p class="text-2xl mb-1.5">☆</p>
+            <p class="text-sm font-bold text-slate-700">아직 저장한 표현이 없어요.</p>
+            <p class="text-xs text-slate-500 mt-1">단어·회화 탭에서 외우기 어려운 표현의 ☆를 눌러 담아보세요!</p>
+            <button type="button" onclick="switchTab('vocab')" class="mt-3 bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">단어·회화 보러가기</button>
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = savedWordbook.map(item => {
+        const safeIt = item.it.replace(/'/g, "\\'");
+        const safeKo = item.ko.replace(/'/g, "\\'");
+        const safeMean = item.mean.replace(/'/g, "\\'");
+        const safeTip = item.tip.replace(/'/g, "\\'");
+        return `
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-200">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">${item.it}</p>
+                <p class="text-xs font-semibold text-emerald-700 mt-0.5">${item.ko}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleWordbook('${safeIt}', '${safeKo}', '${safeMean}', '${safeTip}')"
+                  class="text-sm px-2.5 py-1.5 rounded-lg border bg-amber-100 border-amber-300 text-amber-600 font-bold">★</button>
+                <button type="button" onclick="speakItalian('${safeIt}', 0.82)" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">🔊</button>
+              </div>
+            </div>
+            <p class="text-xs font-bold text-slate-700 mt-1.5">${item.mean}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${item.tip}</p>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderRoadmap() {
@@ -761,6 +997,11 @@
     renderHome();
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
     }
   </script>
 </body>
