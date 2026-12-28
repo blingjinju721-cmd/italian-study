@@ -54,10 +54,10 @@
 
       <!-- [탭 1] 홈 -->
       <section id="tab-home" class="space-y-3">
-        <!-- 이번 주 학습 커리큘럼 (4일 가로형 콤팩트) -->
+        <!-- 이번 주 학습 커리큘럼 (완료 시 다음 4개 반응형 이동) -->
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100">
           <div class="flex items-center justify-between mb-2">
-            <h2 class="text-sm font-bold text-slate-800">1주차 핵심 커리큘럼</h2>
+            <h2 class="text-sm font-bold text-slate-800">핵심 커리큘럼 (다음 4강)</h2>
             <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">클릭 시 이동</span>
           </div>
           <div id="week1-compact-grid" class="grid grid-cols-4 gap-1.5">
@@ -110,7 +110,16 @@
 
       <!-- [탭 2] 오늘의 수업 -->
       <section id="tab-lesson" class="hidden space-y-4">
-        <!-- Day 1 ~ Day 4 전환 탭 -->
+        <!-- 현재 주차 안내 배너 -->
+        <div id="lesson-week-banner" class="bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+          <div>
+            <p id="lesson-week-stage" class="text-[10px] font-bold text-emerald-700">1단계 · 글자/소리</p>
+            <h2 id="lesson-week-title" class="text-xs font-extrabold text-slate-900">1주차 · 알파벳·모음·쌍자음 &amp; 생존 인사</h2>
+          </div>
+          <button type="button" onclick="switchTab('roadmap')" class="text-[11px] font-bold bg-white border border-emerald-200 text-emerald-700 px-2.5 py-1 rounded-xl shrink-0">주차 변경</button>
+        </div>
+
+        <!-- Day 1 ~ Day 4 전환 탭 (1주차 전용) -->
         <div id="lesson-day-tabs" class="grid grid-cols-4 gap-1.5 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100">
           <!-- JS 렌더링 -->
         </div>
@@ -118,10 +127,10 @@
         <!-- 상단 단계 바로가기 메뉴 (sticky) -->
         <div id="lesson-step-nav" class="sticky top-[104px] z-20 bg-slate-50/95 backdrop-blur-sm py-1.5 -mx-1 px-1">
           <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
-            <button type="button" onclick="scrollToLessonSection('sec-step-1')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">1. 핵심듣기</button>
-            <button type="button" onclick="scrollToLessonSection('sec-step-2')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">2. 쌍자음·규칙</button>
-            <button type="button" onclick="scrollToLessonSection('sec-step-3')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">3. 한마디</button>
-            <button type="button" onclick="scrollToLessonSection('sec-step-4')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">4. 미니복습</button>
+            <button type="button" id="lstep-btn-1" onclick="scrollToLessonSection('sec-step-1')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">1. 핵심듣기</button>
+            <button type="button" id="lstep-btn-2" onclick="scrollToLessonSection('sec-step-2')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">2. 쌍자음·규칙</button>
+            <button type="button" id="lstep-btn-3" onclick="scrollToLessonSection('sec-step-3')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">3. 한마디</button>
+            <button type="button" id="lstep-btn-4" onclick="scrollToLessonSection('sec-step-4')" class="bg-white border border-slate-200 text-slate-700 py-2 rounded-xl shadow-sm active:bg-emerald-50">4. 미니복습</button>
           </div>
         </div>
 
@@ -171,10 +180,11 @@
 
       <!-- [탭 5] 퀴즈 -->
       <section id="tab-quiz" class="hidden space-y-3">
-        <div class="flex gap-1.5">
-          <button type="button" onclick="startQuiz('all')" class="flex-1 bg-slate-800 text-white text-xs font-bold py-2 rounded-xl">전체</button>
-          <button type="button" onclick="startQuiz('phonics')" class="flex-1 bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl">발음</button>
-          <button type="button" onclick="startQuiz('restaurant')" class="flex-1 bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl">식당</button>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" onclick="startQuiz('all')" class="bg-slate-800 text-white text-xs font-bold py-2 rounded-xl">전체</button>
+          <button type="button" onclick="startQuiz('phonics')" class="bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl">발음</button>
+          <button type="button" onclick="startQuiz('restaurant')" class="bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl">식당</button>
+          <button type="button" onclick="startQuiz('scramble')" class="bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">순서정렬</button>
         </div>
         <div id="quiz-container" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100"></div>
       </section>
@@ -216,10 +226,13 @@
     // 1. 데이터 정의
     // ==============================
     const WEEK1_COMPACT = [
-      { day: 1, title: '모음·쌍자음', fullTitle: '1주차 Day 1 · 모음·쌍자음·생존 인사', desc: 'a·e·i·o·u 대표 단어, 쌍자음 5개, 필수 인사 5문장, 미니 복습 5문제까지 30분을 알차게 채워요.' },
-      { day: 2, title: '쌍자음 심화', fullTitle: '1주차 Day 2 · 쌍자음 심화 & 카페 단어', desc: 'cappuccino, tagliatelle, risotto 등 길게 끊어 읽는 쌍자음과 카페 주문 핵심 문장을 익혀요.' },
-      { day: 3, title: 'c/g/h 규칙', fullTitle: '1주차 Day 3 · c/g 두 얼굴 & 묵음 h', desc: 'ca/ci, ga/gi 발음 변화와 ch/gh(bruschetta, funghi)를 소리 내어 읽고 연습해요.' },
-      { day: 4, title: '메뉴판 읽기', fullTitle: '1주차 Day 4 · 식당 메뉴판 실전 읽기', desc: 'gnocchi, prosciutto, acqua frizzante 등 실제 식당 메뉴판 필수 단어를 듣고 따라 읽어요.' }
+      { day: 1, title: '모음·쌍자음', fullTitle: 'Day 1 · 모음·쌍자음·생존 인사', desc: 'a·e·i·o·u 대표 단어, 쌍자음 5개, 필수 인사 5문장, 미니 복습 5문제까지 30분을 알차게 채워요.' },
+      { day: 2, title: '쌍자음 심화', fullTitle: 'Day 2 · 쌍자음 심화 & 카페 단어', desc: 'cappuccino, tagliatelle, risotto 등 길게 끊어 읽는 쌍자음과 카페 주문 핵심 문장을 익혀요.' },
+      { day: 3, title: 'c/g/h 규칙', fullTitle: 'Day 3 · c/g 두 얼굴 & 묵음 h', desc: 'ca/ci, ga/gi 발음 변화와 ch/gh(bruschetta, funghi)를 소리 내어 읽고 연습해요.' },
+      { day: 4, title: '메뉴판 읽기', fullTitle: 'Day 4 · 식당 메뉴판 실전 읽기', desc: 'gnocchi, prosciutto, acqua frizzante 등 실제 식당 메뉴판 필수 단어를 듣고 따라 읽어요.' },
+      { day: 5, title: '자기소개', fullTitle: 'Day 5 · 나는 누구? (essere 동사)', desc: 'io sono, tu sei, lui/lei è 뼈대 문법으로 이름·국적을 말하고 물어봐요.' },
+      { day: 6, title: '직업·부정문', fullTitle: 'Day 6 · 직업 말하기 & 부정문(non)', desc: '학생·직장인·여행객 등 신분을 소개하고 non을 붙여 부정하는 문장을 연습해요.' },
+      { day: 7, title: '이것·위치', fullTitle: 'Day 7 · 이것은 무엇? & 어디 있나요?', desc: 'Che cos’è?(이게 뭐예요?), Dov’è?(어디예요?), Quanto costa?(얼마예요?)를 마스터해요.' }
     ];
 
     const VOWELS = [
@@ -249,68 +262,69 @@
           { it: 'Prego.', ko: '프레고.', mean: '천만에요 / 말씀하세요.', note: '직원이 자리 안내·응대할 때도 자주 써요' }
         ],
         reviews: [
-          { q: '모음 O의 대표 단어 "olio"의 뜻은?', options: ['물', '올리브 오일', '커피'], answer: 1 },
-          { q: '쌍자음 "caffè"는 어떻게 읽는 게 자연스러울까요?', options: ['가볍게 카페', 'ff를 끊어 카-페', 'h 소리 넣어 카헤'], answer: 1 },
-          { q: '이탈리아 식당에 낮에 들어갈 때 알맞은 인사는?', options: ['Hola', 'Buongiorno', 'Gracias'], answer: 1 },
-          { q: '음식이 정말 맛있을 때 쓰는 감탄 표현은?', options: ['Buonissimo!', 'Prego!', 'Uno!'], answer: 0 },
-          { q: '감사합니다의 이탈리아어 표현은?', options: ['Gracias', 'Grazie', 'Ciao'], answer: 1 }
-        ]
-      },
-      2: {
-        step2Title: '쌍자음 심화 & 카페 단어',
-        step2Items: [
-          { it: 'cornetto', ko: '코르네-토', mean: '이탈리아 크루아상', note: '아침 카페 단짝 메뉴' },
-          { it: 'risotto', ko: '리조-토', mean: '리조또', note: 'tt를 끊어 또렷하게' },
-          { it: 'tagliatelle', ko: '탈리아테-레', mean: '납작한 생면 파스타', note: 'gli는 부드러운 [리], ll은 길게' },
-          { it: 'mozzarella', ko: '모-짜레-라', mean: '모짜렐라 치즈', note: 'zz와 ll 모두 리듬 살리기' }
-        ],
-        step3Title: '카페 주문 한마디',
-        step3Items: [
-          { it: 'Vorrei un caffè, per favore.', ko: '보레이 운 카페, 페르 파보레.', mean: '커피 한 잔 주세요.', note: 'Vorrei(~하고 싶어요) 만능 패턴' },
-          { it: 'Un cappuccino e un cornetto.', ko: '운 카푸치노 에 운 코르네토.', mean: '카푸치노 하나와 코르네토 하나요.', note: 'e = 그리고(and)' },
-          { it: 'Da portare via.', ko: '다 포르타레 비아.', mean: '포장(테이크아웃)할게요.', note: 'take away 이탈리아식 표현' }
-        ],
-        reviews: [
-          { q: '이탈리아식 크루아상을 뜻하는 단어는?', options: ['risotto', 'cornetto', 'mozzarella'], answer: 1 },
-          { q: '포장(테이크아웃) 요청 표현은?', options: ['Da portare via.', 'Il conto.', 'Buonasera.'], answer: 0 }
-        ]
-      },
-      3: {
-        step2Title: 'c / g 두 얼굴 & 묵음 h',
-        step2Items: [
-          { it: 'ciao / cinema', ko: '챠오 / 치네마', mean: '안녕 / 영화관', note: 'c + i/e → [치/체]' },
-          { it: 'casa / caffè', ko: '카자 / 카페', mean: '집 / 커피', note: 'c + a/o/u → [카/코/쿠]' },
-          { it: 'gelato', ko: '젤라토', mean: '젤라토', note: 'g + i/e → [지/제]' },
-          { it: 'bruschetta', ko: '브루스케-타', mean: '브루스케타', note: 'ch는 묵음 h 덕분에 [크]!' },
-          { it: 'funghi', ko: '풍기', mean: '버섯', note: 'gh는 [그] 소리! (피자 메뉴 단골)' }
-        ],
-        step3Title: '발음 확인 문장',
-        step3Items: [
-          { it: 'Una bruschetta, per favore.', ko: '우나 브루스케타, 페르 파보레.', mean: '브루스케타 하나 주세요.', note: '브루쉐타(X) → 브루스케타(O)' },
-          { it: 'Un gelato al cioccolato.', ko: '운 젤라토 알 초콜라토.', mean: '초콜릿 젤라토 하나요.', note: 'ci = [치/초] 발음' }
-        ],
-        reviews: [
-          { q: '"bruschetta"의 올바른 발음은?', options: ['브루쉐타', '브루스케타', '브루체타'], answer: 1 },
-          { q: '"funghi(버섯)"에서 gh는 어떤 소리?', options: ['[지]', '[그]', '묵음'], answer: 1 }
-        ]
-      },
-      4: {
-        step2Title: '실전 식당 메뉴판 읽기',
-        step2Items: [
-          { it: 'gnocchi', ko: '뇨-키', mean: '뇨끼 (감자 수제비)', note: 'gn=[뇨], cch=[키]' },
-          { it: 'prosciutto', ko: '프로슈-토', mean: '이탈리아 생햄', note: 'sci=[슈/시]' },
-          { it: 'acqua frizzante', ko: '아쿠아 프리짠테', mean: '탄산수', note: '일반 생수는 naturale' },
-          { it: 'acqua naturale', ko: '아쿠아 나투랄레', mean: '탄산 없는 물', note: 'liscia(리샤)도 같은 뜻' }
-        ],
-        step3Title: '식당 착석·계산 필수 문장',
-        step3Items: [
-          { it: 'Avete un tavolo per due?', ko: '아베테 운 타볼로 페르 두에?', mean: '2명 자리 있나요?', note: 'per tre(3명), per quattro(4명)' },
-          { it: 'Il conto, per favore.', ko: '일 콘토, 페르 파보레.', mean: '계산서 주세요.', note: '스페인어 La cuenta와 구분!' },
-          { it: 'Posso pagare con carta?', ko: '포소 파가레 콘 카르타?', mean: '카드로 결제할 수 있나요?', note: '현금은 in contanti' }
-        ],
-        reviews: [
-          { q: '탄산 없는 일반 생수를 주문하려면?', options: ['frizzante', 'naturale', 'prosciutto'], answer: 1 },
+          { q: '탄산 없는 일반 생수를 주문할 때 알맞은 단어는?', options: ['frizzante', 'naturale', 'prosciutto'], answer: 1 },
           { q: '식당에서 계산서를 요청하는 표현은?', options: ['Il conto, per favore.', 'La cuenta, por favor.', 'Ciao!'], answer: 0 }
+        ]
+      },
+      5: {
+        step2Title: 'essere(~이다) 동사 & 자기소개 단어',
+        step2Items: [
+          { it: 'io sono', ko: '이오 소노', mean: '나는 ~입니다', note: '주어 io는 생략하고 Sono ~만 써도 OK!' },
+          { it: 'tu sei', ko: '투 세이', mean: '너는 ~이다', note: '끝을 올리면 "너는 ~니?" 질문이 돼요' },
+          { it: 'lui è / lei è', ko: '루이 에 / 레이 에', mean: '그는 ~이다 / 그녀는 ~이다', note: '정중한 당신(Lei)도 같은 è를 씁니다' },
+          { it: 'coreano / coreana', ko: '코레아노 / 코레아나', mean: '한국인 (남 / 여)', note: '국적 말할 때 꼭 필요한 단어' },
+          { it: 'amico / amica', ko: '아미코 / 아미카', mean: '친구 (남 / 여)', note: '일상 대화에서 자주 쓰이는 명사' }
+        ],
+        step3Title: '이름·국적 주고받기 예문',
+        step3Items: [
+          { it: 'Ciao! Io sono Mina.', ko: '챠오! 이오 소노 미나.', mean: '안녕! 나는 미나야.', note: 'Mi chiamo Mina와 같은 뜻' },
+          { it: 'Sono coreana.', ko: '소노 코레아나.', mean: '저는 한국인(여성)이에요.', note: '남성은 Sono coreano.' },
+          { it: 'Tu sei italiano?', ko: '투 세이 이탈리아노?', mean: '너는 이탈리아 사람이니?', note: '여성에게는 italiana?' },
+          { it: 'Lui è mio amico.', ko: '루이 에 미오 아미코.', mean: '그는 내 친구예요.', note: '동행자를 소개할 때 유용해요' }
+        ],
+        reviews: [
+          { q: '"나는 ~입니다"에 알맞은 이탈리아어는?', options: ['io sono', 'tu sei', 'lui è'], answer: 0 },
+          { q: '"그는 내 친구예요"를 바르게 말한 것은?', options: ['Tu sei amico.', 'Lui è mio amico.', 'Grazie mille.'], answer: 1 }
+        ]
+      },
+      6: {
+        step2Title: '직업·신분 단어 & 부정문(non)',
+        step2Items: [
+          { it: 'studente / studentessa', ko: '스투덴테 / 스투덴테사', mean: '학생 (남 / 여)', note: '직업 앞에는 보통 un/una 생략' },
+          { it: 'impiegato / impiegata', ko: '임피에가토 / 임피에가타', mean: '직장인 (남 / 여)', note: '회사원 소개 필수 단어' },
+          { it: 'turista', ko: '투리스타', mean: '여행객', note: '남녀 형태가 같아요' },
+          { it: 'non sono', ko: '논 소노', mean: '나는 ~가 아닙니다', note: '동사 앞에 non만 붙이면 부정문!' },
+          { it: 'non è', ko: '논 에', mean: '~가 아닙니다', note: '사물·제3자 부정할 때도 동일' }
+        ],
+        step3Title: '직업 소개·부정문 예문',
+        step3Items: [
+          { it: 'Sono studente.', ko: '소노 스투덴테.', mean: '저는 학생이에요.', note: '여성은 Sono studentessa.' },
+          { it: 'Lui è impiegato.', ko: '루이 에 임피에가토.', mean: '그는 직장인이에요.', note: '간단하고 명확한 소개' },
+          { it: 'No, non sono italiano.', ko: '노, 논 소노 이탈리아노.', mean: '아니요, 저는 이탈리아인이 아니에요.', note: 'No + non으로 정중한 부정' }
+        ],
+        reviews: [
+          { q: '"나는 ~가 아닙니다"를 만들 때 동사 앞에 붙이는 말은?', options: ['non', 'per', 'con'], answer: 0 },
+          { q: '"직장인(여성)"을 뜻하는 단어는?', options: ['studentessa', 'impiegata', 'turista'], answer: 1 }
+        ]
+      },
+      7: {
+        step2Title: '일상·여행 만능 의문사 단어',
+        step2Items: [
+          { it: "Che cos'è?", ko: '케 코제?', mean: '이게 무엇입니까?', note: '모르는 물건·메뉴를 가리키며 질문' },
+          { it: 'questo / quello', ko: '퀘스토 / 퀠로', mean: '이것 / 저것', note: '가까우면 questo, 멀면 quello' },
+          { it: "Dov'è?", ko: '도베?', mean: '~가 어디에 있나요?', note: '장소 묻는 최강 만능 패턴' },
+          { it: 'Quanto costa?', ko: '콴토 코스타?', mean: '얼마예요?', note: '쇼핑·교통·식당 모두 사용' },
+          { it: 'Quando?', ko: '콴도?', mean: '언제?', note: '출발·도착·예약 시간 물을 때' }
+        ],
+        step3Title: '바로 쓰는 여행 질문 예문',
+        step3Items: [
+          { it: "Che cos'è questo?", ko: '케 코제 퀘스토?', mean: '이것은 무엇인가요?', note: '상점·식당에서 매일 쓰는 문장' },
+          { it: "Dov'è la stazione?", ko: '도베 라 스타치오네?', mean: '기차역이 어디에 있나요?', note: '화장실은 il bagno' },
+          { it: 'Quanto costa questo?', ko: '콴토 코스타 퀘스토?', mean: '이거 얼마예요?', note: '물건을 가리키며 가격 확인' }
+        ],
+        reviews: [
+          { q: '가까운 물건을 가리키며 "이것은 무엇입니까?"라고 물을 때?', options: ["Dov'è?", "Che cos'è questo?", 'Quanto costa?'], answer: 1 },
+          { q: '"기차역이 어디 있나요?"의 알맞은 질문은?', options: ["Dov'è la stazione?", 'Sono studente.', 'Buonasera.'], answer: 0 }
         ]
       }
     };
@@ -390,7 +404,31 @@
         { it: 'A destra / A sinistra / Sempre dritto', ko: '아 데스트라 / 아 시니스트라 / 셈프레 드리토', mean: '오른쪽 / 왼쪽 / 쭉 직진', tip: '길 안내 들을 때 핵심 3종' },
         { it: 'Ha una taglia più grande / più piccola?', ko: '아 우나 탈리아 피우 그란데 / 피우 피콜라?', mean: '더 큰/작은 사이즈 있나요?', tip: '쇼핑 필수 표현' },
         { it: 'Può fare una foto, per favore?', ko: '푸오 파레 우나 포토, 페르 파보레?', mean: '사진 한 장 찍어주실 수 있나요?', tip: '관광지 필수 부탁' },
-        { it: 'Ho perso il passaporto.', ko: '오 페르소 일 파사포르토.', mean: '여권을 잃어버렸어요.', tip: '휴대폰: il telefono, 지갑: il portafoglio' }
+        { it: 'Ho perso il passaporto.', ko: '오 페르소 일 파사포르토.', mean: '여권을 잃어버렸어요.', tip: '휴대폰: il telefono, 지갑: il portafoglio' },
+        // 일상 회화 추가
+        { it: 'Come va? / Come stai?', ko: '코메 바? / 코메 스타이?', mean: '잘 지내요? / 어때요?', tip: '가벼운 안부 인사 (Come va?가 더 편해요)' },
+        { it: 'Tutto bene, grazie! E tu?', ko: '투토 베네, 그라치에! 에 투?', mean: '다 좋아요, 고마워요! 그쪽은요?', tip: '정중하게는 E Lei?(에 레이?)' },
+        { it: 'Mi chiamo…', ko: '미 키아모…', mean: '제 이름은 …예요.', tip: '자기소개 첫 문장' },
+        { it: 'Piacere di conoscerti!', ko: '피아체레 디 코노셰르티!', mean: '만나서 반가워요!', tip: '정중하게는 Piacere!만 말해도 좋아요' },
+        { it: 'Vengo dalla Corea.', ko: '벤고 달라 코레아.', mean: '한국에서 왔어요.', tip: 'Sono coreano/coreana도 가능' },
+        { it: 'Che bello!', ko: '케 벨로!', mean: '정말 멋지다! / 좋다!', tip: '풍경·분위기·아이디어 칭찬 만능' },
+        { it: 'Perfetto! / Va bene!', ko: '페르페토! / 바 베네!', mean: '완벽해요! / 좋아요!', tip: '일상 대화 최고의 리액션' },
+        { it: 'Non parlo bene italiano.', ko: '논 파를로 베네 이탈리아노.', mean: '이탈리아어를 잘 못해요.', tip: '솔직하고 정중하게 양해 구하기' },
+        { it: 'Non capisco.', ko: '논 카피스코.', mean: '이해가 안 돼요.', tip: '못 알아들었을 때 바로 사용' },
+        { it: 'A domani! / A presto!', ko: '아 도마니! / 아 프레스토!', mean: '내일 봐요! / 곧 봐요!', tip: '헤어질 때 자연스러운 일상 인사' },
+        // 일상·여행 필수 기초 단어 & 문법 예문 대폭 추가
+        { it: 'io sono / tu sei', ko: '이오 소노 / 투 세이', mean: '나는 ~이다 / 너는 ~이다', tip: '예: Sono coreana.(저는 한국인이에요)' },
+        { it: 'lui è / lei è', ko: '루이 에 / 레이 에', mean: '그는 ~이다 / 그녀는 ~이다', tip: '예: Lui è mio amico.(그는 내 친구예요)' },
+        { it: 'studente / studentessa', ko: '스투덴테 / 스투덴테사', mean: '학생 (남 / 여)', tip: '예: Non sono studente.(학생이 아니에요)' },
+        { it: 'impiegato / impiegata', ko: '임피에가토 / 임피에가타', mean: '직장인 (남 / 여)', tip: '예: Sono impiegato.(저는 직장인이에요)' },
+        { it: 'la borsa / la valigia', ko: '라 보르사 / 라 발리자', mean: '가방 / 캐리어(여행가방)', tip: '공항·숙소에서 자주 쓰는 명사' },
+        { it: 'il biglietto / la mappa', ko: '일 빌리에토 / 라 마파', mean: '티켓(표) / 지도', tip: '관광지·기차역 필수 단어' },
+        { it: "l'aeroporto / il treno", ko: '라에로포르토 / 일 트레노', mean: '공항 / 기차', tip: '이동 수단 기본 명사' },
+        { it: 'la farmacia / l’ospedale', ko: '라 파르마치아 / 로스페달레', mean: '약국 / 병원', tip: '아플 때 꼭 알아두어야 할 장소' },
+        { it: 'oggi / domani / ieri', ko: '오지 / 도마니 / 이에리', mean: '오늘 / 내일 / 어제', tip: '일상 일정 말하기 핵심 시간 단어' },
+        { it: 'aperto / chiuso', ko: '아페르토 / 키우조', mean: '열려 있음 / 닫혀 있음', tip: '가게·박물관 문 앞에서 자주 봐요' },
+        { it: "Che cos'è questo?", ko: '케 코제 퀘스토?', mean: '이것은 무엇입니까?', tip: '모르는 물건·간판·메뉴를 물을 때' },
+        { it: 'Chi è?', ko: '키 에?', mean: '누구예요?', tip: '사람을 물어볼 때 쓰는 의문사' }
       ]
     };
 
@@ -421,6 +459,84 @@
       { cat: 'restaurant', q: '탄산 없는 일반 생수를 주문할 때 알맞은 단어는?', prompt: 'Acqua naturale', options: ['frizzante', 'naturale', 'rossa', 'calda'], answer: 1, explain: 'naturale(또는 liscia)가 일반 생수, frizzante가 탄산수입니다.' }
     ];
 
+    const SCRAMBLE_BANK = [
+      { meaning: '커피 한 잔 주세요.', tokens: ['Vorrei', 'un', 'caffè,', 'per', 'favore.'], answer: 'Vorrei un caffè, per favore.' },
+      { meaning: '계산서 주세요.', tokens: ['Il', 'conto,', 'per', 'favore.'], answer: 'Il conto, per favore.' },
+      { meaning: '2명 자리 있나요?', tokens: ['Avete', 'un', 'tavolo', 'per', 'due?'], answer: 'Avete un tavolo per due?' },
+      { meaning: '카드로 결제할 수 있나요?', tokens: ['Posso', 'pagare', 'con', 'carta?'], answer: 'Posso pagare con carta?' },
+      { meaning: '화장실이 어디에 있나요?', tokens: ["Dov'è", 'il', 'bagno?'], answer: "Dov'è il bagno?" }
+    ];
+
+    // 2~17주차 주차별 전용 수업 데이터 (2단계부터 롤플레이 회화 포함)
+    const WEEK_LESSONS = {
+      7: {
+        goal: '카페(Bar)에서 커피와 크루아상을 주문하고, 식당에서 탄산수·생수·와인을 자연스럽게 주문하는 연습을 합니다.',
+        vocab: [
+          { it: 'un caffè espresso', ko: '운 카페 에스프레소', mean: '에스프레소 한 잔', note: '이탈리아에서 caffè는 기본이 에스프레소' },
+          { it: 'acqua frizzante', ko: '아쿠아 프리짠테', mean: '탄산수', note: '일반 생수는 naturale(또는 liscia)' },
+          { it: 'un bicchiere di vino rosso', ko: '운 비키에레 디 비노 로쏘', mean: '레드 와인 한 잔', note: '스페인어 vino tinto와 구분!' },
+          { it: 'cornetto', ko: '코르네토', mean: '이탈리아식 크루아상', note: '아침 카페 단짝 메뉴' }
+        ],
+        roleplayTitle: '바리스타 & 손님 카페 주문 롤플레이',
+        roleplay: [
+          { speaker: '바리스타', side: 'staff', it: 'Buongiorno! Cosa desidera?', ko: '본조르노! 코자 데지데라?', mean: '안녕하세요! 무엇을 드릴까요?' },
+          { speaker: '나(손님)', side: 'me', it: 'Buongiorno! Vorrei un cappuccino e un cornetto.', ko: '본조르노! 보레이 운 카푸치노 에 운 코르네토.', mean: '안녕하세요! 카푸치노 하나와 코르네토 하나 주세요.' },
+          { speaker: '바리스타', side: 'staff', it: 'Al banco o al tavolo?', ko: '알 방코 오 알 타볼로?', mean: '바에서 드실 건가요, 테이블에서 드실 건가요?' },
+          { speaker: '나(손님)', side: 'me', it: 'Al tavolo, per favore. Grazie!', ko: '알 타볼로, 페르 파보레. 그라치에!', mean: '테이블에서 먹을게요. 감사합니다!' }
+        ],
+        reviews: [
+          { q: '탄산 없는 일반 생수를 주문할 때 알맞은 단어는?', options: ['frizzante', 'naturale', 'rosso'], answer: 1 },
+          { q: '이탈리아어로 "레드 와인 한 잔"은?', options: ['vino tinto', 'vino rosso', 'caffè latte'], answer: 1 }
+        ]
+      },
+      10: {
+        goal: '호텔 체크인부터 와이파이·조식·객실 요청(조용한 방, 수건 추가), 근처 맛집 추천까지 대화로 연습합니다.',
+        vocab: [
+          { it: 'Ho una prenotazione.', ko: '오 우나 프레노타치오네.', mean: '예약했어요.', note: '체크인 첫 마디' },
+          { it: 'A che ora è la colazione?', ko: '아 케 오라 에 라 콜라치오네?', mean: '조식은 몇 시인가요?', note: 'colazione = 조식' },
+          { it: 'Una camera silenziosa', ko: '우나 카메라 실렌치오자', mean: '조용한 방', note: '금연 객실은 non fumatori' },
+          { it: 'Un altro asciugamano', ko: '운 알트로 아슈가마노', mean: '수건 하나 더', note: '베개 하나 더: un altro cuscino' }
+        ],
+        roleplayTitle: '호텔 프런트 체크인 롤플레이',
+        roleplay: [
+          { speaker: '직원', side: 'staff', it: 'Buonasera! Benvenuto.', ko: '보나세라! 벤베누토.', mean: '안녕하세요! 환영합니다.' },
+          { speaker: '나(손님)', side: 'me', it: 'Buonasera! Ho una prenotazione a nome Kim.', ko: '보나세라! 오 우나 프레노타치오네 아 노메 킴.', mean: '안녕하세요! 김 이름으로 예약했어요.' },
+          { speaker: '직원', side: 'staff', it: 'Perfetto. La colazione è dalle sette alle dieci.', ko: '페르페토. 라 콜라치오네 에 달레 세테 알레 디에치.', mean: '좋습니다. 조식은 7시부터 10시까지예요.' },
+          { speaker: '나(손님)', side: 'me', it: 'Grazie! Qual è la password del Wi-Fi?', ko: '그라치에! 콸 에 라 파스워드 델 와이파이?', mean: '감사해요! 와이파이 비밀번호가 뭐예요?' }
+        ],
+        reviews: [
+          { q: '호텔에서 "예약했어요"는 이탈리아어로?', options: ['Ho una prenotazione.', 'Il conto, per favore.', 'Dove il bagno?'], answer: 0 },
+          { q: '조식 시간을 묻는 표현은?', options: ['A che ora è la colazione?', 'Quanto costa?', 'Posso pagare con carta?'], answer: 0 }
+        ]
+      }
+    };
+
+    function getWeekLessonData(week) {
+      if (WEEK_LESSONS[week]) return WEEK_LESSONS[week];
+      const wInfo = ROADMAP_WEEKS.find(w => w.week === week) || { week, title: '여행 필수 회화', stage: '실전' };
+      const isStage2Plus = week >= 6;
+      return {
+        goal: `${wInfo.week}주차(${wInfo.title})의 핵심 표현을 듣고, ${isStage2Plus ? '실전 롤플레이 대화로 주고받으며' : '소리 내어 따라 읽으며'} 연습해요.`,
+        vocab: (week <= 5 ? VOCAB_DATA.phonics : (week <= 9 ? VOCAB_DATA.restaurant : (week === 10 ? VOCAB_DATA.hotel : VOCAB_DATA.survival))).slice(0, 4).map(x => ({
+          it: x.it, ko: x.ko, mean: x.mean, note: x.tip
+        })),
+        roleplayTitle: isStage2Plus ? `${wInfo.week}주차 실전 롤플레이 회화` : `${wInfo.week}주차 짧은 주고받기`,
+        roleplay: isStage2Plus ? [
+          { speaker: '현지인', side: 'staff', it: 'Buongiorno! Posso aiutarla?', ko: '본조르노! 포소 아이유타를라?', mean: '안녕하세요! 도와드릴까요?' },
+          { speaker: '나', side: 'me', it: 'Sì, grazie! Scusi, parla inglese?', ko: '시, 그라치에! 스쿠지, 파를라 잉글레제?', mean: '네, 감사합니다! 실례지만 영어 하세요?' },
+          { speaker: '현지인', side: 'staff', it: 'Un po’. Prego, mi dica!', ko: '운 포. 프레고, 미 디카!', mean: '조금요. 말씀하세요!' },
+          { speaker: '나', side: 'me', it: 'Più lentamente, per favore. Grazie mille!', ko: '피우 렌타멘테, 페르 파보레. 그라치에 밀레!', mean: '조금 더 천천히 말씀해 주세요. 정말 감사합니다!' }
+        ] : [
+          { speaker: '나', side: 'me', it: 'Buongiorno! Grazie mille.', ko: '본조르노! 그라치에 밀레.', mean: '안녕하세요! 정말 감사합니다.' },
+          { speaker: '현지인', side: 'staff', it: 'Prego! Buona giornata.', ko: '프레고! 보나 조르나타.', mean: '천만에요! 좋은 하루 보내세요.' }
+        ],
+        reviews: [
+          { q: `${wInfo.week}주차 복습: "감사합니다"의 이탈리아어는?`, options: ['Gracias', 'Grazie', 'Hola'], answer: 1 },
+          { q: '상대방이 너무 빨리 말할 때 쓰는 표현은?', options: ['Più lentamente, per favore.', 'Il conto, per favore.', 'Ciao!'], answer: 0 }
+        ]
+      };
+    }
+
     // ==============================
     // 2. 상태 관리
     // ==============================
@@ -432,6 +548,7 @@
     let completedWeeks = JSON.parse(localStorage.getItem(STORAGE_KEYS.progress) || '[]');
     let week1CompletedDays = JSON.parse(localStorage.getItem(STORAGE_KEYS.week1Days) || '[]');
     let savedWordbook = JSON.parse(localStorage.getItem(STORAGE_KEYS.wordbook) || '[]');
+    let activeLessonWeek = 1;
     let activeLessonDay = 1;
     let currentVocabSub = 'phonics';
     let quizMode = 'all';
@@ -439,81 +556,70 @@
     let quizIndex = 0;
     let quizScore = 0;
     let quizAnswered = false;
+    let scrambleIndex = 0;
+    let scramblePicked = [];
+    let scramblePool = [];
+    let seqTimer = null;
 
-    let toastTimer = null;
+    // ==============================
+    // 3. 공통 유틸 & 음성(TTS) 호환
+    // ==============================
     function showToast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
       el.textContent = msg;
       el.classList.remove('opacity-0');
       el.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
       }, 2000);
     }
 
     function pickItalianVoice() {
-      const voices = window.speechSynthesis ? (window.speechSynthesis.getVoices() || []) : [];
-      const itVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('it'));
-      if (!itVoices.length) return null;
-      const preferred = ['google', 'alice', 'federica', 'luca', 'elsa', 'enhanced', 'premium', 'siri'];
-      for (const kw of preferred) {
-        const found = itVoices.find(v => v.name && v.name.toLowerCase().includes(kw));
-        if (found) return found;
-      }
-      return itVoices[0];
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === 'it-it' && /alice|federica|luca|google|enhanced|premium/i.test(v.name)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('it')) ||
+        null
+      );
     }
 
-    function speakItalian(text, rate = 0.84) {
+    function speakItalian(text, rate = 0.82) {
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 음성 재생을 지원하지 않아요.');
+        return;
+      }
       try {
-        if (!('speechSynthesis' in window)) {
-          showToast('이 브라우저는 음성 읽기를 지원하지 않아요.');
-          return;
-        }
         clearTimeout(seqTimer);
         window.speechSynthesis.cancel();
-        // iOS Safari 버그 방지: cancel() 직후 짧은 지연 뒤 speak() 실행
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         setTimeout(() => {
-          try {
-            window.speechSynthesis.resume();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = 'it-IT';
-            utter.rate = rate;
-            utter.pitch = 1.0;
-            utter.volume = 1.0;
-            const itVoice = pickItalianVoice();
-            if (itVoice) utter.voice = itVoice;
-            window.speechSynthesis.speak(utter);
-          } catch (err) {
-            showToast('무음 모드를 해제하고 다시 눌러보세요.');
-          }
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'it-IT';
+          utter.rate = rate;
+          const itVoice = pickItalianVoice();
+          if (itVoice) utter.voice = itVoice;
+          window.speechSynthesis.speak(utter);
         }, 40);
       } catch (e) {
         showToast('무음 모드를 해제하고 다시 눌러보세요.');
       }
     }
 
-    let seqTimer = null;
-    function speakSequence(items, gapMs = 580, rate = 0.8) {
+    function speakSequence(items, gapMs = 550, rate = 0.78) {
+      if (!('speechSynthesis' in window) || !Array.isArray(items) || !items.length) return;
       try {
-        if (!('speechSynthesis' in window)) {
-          showToast('이 브라우저는 음성 읽기를 지원하지 않아요.');
-          return;
-        }
         clearTimeout(seqTimer);
         window.speechSynthesis.cancel();
-
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         const playAt = (index) => {
-          if (index >= items.length) return;
           try {
-            window.speechSynthesis.resume();
             const utter = new SpeechSynthesisUtterance(items[index]);
             utter.lang = 'it-IT';
             utter.rate = rate;
-            utter.pitch = 1.0;
-            utter.volume = 1.0;
             const itVoice = pickItalianVoice();
             if (itVoice) utter.voice = itVoice;
             utter.onend = () => {
@@ -530,6 +636,120 @@
       } catch (e) {
         showToast('무음 모드를 해제하고 다시 눌러보세요.');
       }
+    }
+
+    function getNextIncompleteDay() {
+      for (let d = 1; d <= WEEK1_COMPACT.length; d++) {
+        if (!week1CompletedDays.includes(d)) return d;
+      }
+      return WEEK1_COMPACT.length;
+    }
+
+    function playVowel(idx) {
+      const v = VOWELS[idx];
+      if (!v) return;
+      const box = document.getElementById('vowel-detail');
+      if (box) {
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">${v.char} [${v.sound}] · ${v.word} (${v.pron})</span>
+            <button type="button" onclick="speakSequence(['${v.char.toLowerCase()}', '${v.word}'], 600, 0.78)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
+          </div>
+          <p class="mt-1.5 text-[11px] leading-relaxed">뜻: <strong>${v.meaning}</strong> · ${v.tip}</p>
+        `;
+      }
+      speakSequence([v.char.toLowerCase(), v.word], 600, 0.78);
+    }
+
+    function renderHome() {
+      const grid = document.getElementById('week1-compact-grid');
+      if (grid) {
+        // 완료하지 않은 첫 Day부터 4개를 반응형으로 보여줌 (예: Day 1 완료 → Day 2~5)
+        const nextDay = getNextIncompleteDay();
+        const maxStart = Math.max(1, WEEK1_COMPACT.length - 3);
+        const startDay = Math.min(nextDay, maxStart);
+        const visibleDays = WEEK1_COMPACT.slice(startDay - 1, startDay + 3);
+
+        grid.innerHTML = visibleDays.map(item => {
+          const done = week1CompletedDays.includes(item.day);
+          const isCurrent = item.day === activeLessonDay;
+          return `
+            <button type="button" onclick="openLessonDay(${item.day})"
+              class="rounded-xl p-2 text-center border transition ${isCurrent ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : (done ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-700 border-slate-200')}">
+              <p class="text-[10px] font-bold opacity-85">Day ${item.day}${done ? ' ✓' : ''}</p>
+              <p class="text-[11px] font-extrabold mt-0.5 truncate">${item.title}</p>
+            </button>
+          `;
+        }).join('');
+      }
+      const info = WEEK1_COMPACT.find(x => x.day === activeLessonDay) || WEEK1_COMPACT[0];
+      const pill = document.getElementById('home-day-pill');
+      const status = document.getElementById('home-day-status');
+      const title = document.getElementById('home-lesson-title');
+      const desc = document.getElementById('home-lesson-desc');
+      const wbCount = document.getElementById('home-wordbook-count');
+      if (pill) pill.textContent = `Day ${info.day}`;
+      if (status) status.textContent = week1CompletedDays.includes(info.day) ? '완료됨 ✓' : '학습 전';
+      if (title) title.textContent = info.fullTitle;
+      if (desc) desc.textContent = info.desc;
+      if (wbCount) wbCount.textContent = `별표(☆)로 저장한 표현 모아보기 (${savedWordbook.length}개)`;
+    }
+
+    function renderQuizCard() {
+      const box = document.getElementById('quiz-container');
+      if (!box) return;
+      const item = quizPool[quizIndex];
+      if (!item) {
+        box.innerHTML = `
+          <div class="text-center py-4">
+            <p class="text-2xl mb-1">🎉</p>
+            <h3 class="text-base font-extrabold text-slate-800">퀴즈 완료!</h3>
+            <p class="text-sm text-emerald-700 font-bold mt-1">${quizPool.length}문제 중 ${quizScore}문제 정답!</p>
+            <button type="button" onclick="startQuiz('${quizMode}')" class="mt-4 bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">다시 풀기</button>
+          </div>
+        `;
+        return;
+      }
+      box.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2">
+          <span>문제 ${quizIndex + 1} / ${quizPool.length}</span>
+          <button type="button" onclick="speakItalian('${item.prompt.replace(/'/g, "\\'")}', 0.82)" class="text-emerald-700 font-bold">🔊 발음 듣기</button>
+        </div>
+        <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-3">${item.q}</h3>
+        <div class="space-y-2">
+          ${item.options.map((opt, idx) => `
+            <button type="button" onclick="answerQuiz(${idx}, this)"
+              class="w-full text-left text-xs bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-2.5 rounded-xl font-semibold text-slate-800 transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-explain" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"></div>
+      `;
+    }
+
+    function answerQuiz(idx, btn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = quizPool[quizIndex];
+      const isCorrect = idx === item.answer;
+      if (isCorrect) {
+        quizScore++;
+        btn.className = 'w-full text-left text-xs bg-emerald-100 border border-emerald-500 text-emerald-900 px-3 py-2.5 rounded-xl font-bold';
+      } else {
+        btn.className = 'w-full text-left text-xs bg-rose-100 border border-rose-400 text-rose-800 px-3 py-2.5 rounded-xl font-bold';
+      }
+      const exp = document.getElementById('quiz-explain');
+      if (exp) {
+        exp.classList.remove('hidden');
+        exp.innerHTML = `<p class="font-bold mb-1">${isCorrect ? '정답이에요! Bravo! 🎉' : '아쉬워요!'}</p><p>${item.explain}</p><button type="button" onclick="nextQuiz()" class="mt-2 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">다음 문제 →</button>`;
+      }
+    }
+
+    function nextQuiz() {
+      quizIndex++;
+      quizAnswered = false;
+      renderQuizCard();
     }
 
     // D-Day 계산 (2027-04-22 출발)
@@ -560,10 +780,10 @@
           nav.classList.remove('text-emerald-700', 'font-bold');
         }
       });
-      const wb = document.getElementById('tab-wordbook');
-      if (wb) wb.classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (tabId === 'home') renderHome();
+      if (tabId === 'home') {
+        activeLessonDay = getNextIncompleteDay();
+        renderHome();
+      }
       if (tabId === 'lesson') renderLesson();
       if (tabId === 'vocab') renderVocab();
       if (tabId === 'roadmap') renderRoadmap();
@@ -590,7 +810,13 @@
     }
 
     function openLessonDay(day) {
+      activeLessonWeek = 1;
       activeLessonDay = day;
+      switchTab('lesson');
+    }
+
+    function openLessonWeek(week) {
+      activeLessonWeek = week;
       switchTab('lesson');
     }
 
@@ -605,161 +831,214 @@
     }
 
     // ==============================
-    // 5. 홈 렌더링
-    // ==============================
-    function renderHome() {
-      const grid = document.getElementById('week1-compact-grid');
-      grid.innerHTML = WEEK1_COMPACT.map(item => {
-        const done = week1CompletedDays.includes(item.day);
-        const isActive = activeLessonDay === item.day;
-        return `
-          <button type="button" onclick="openLessonDay(${item.day})"
-            class="text-left p-2 rounded-xl border transition ${done ? 'bg-emerald-50 border-emerald-300' : (isActive ? 'bg-slate-900 border-slate-900 text-white' : 'bg-slate-50 border-slate-200 text-slate-800')}">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold ${isActive && !done ? 'text-amber-300' : 'text-emerald-700'}">D${item.day}</span>
-              <span class="text-[10px]">${done ? '✅' : '›'}</span>
-            </div>
-            <p class="text-[11px] font-bold leading-tight mt-1 truncate">${item.title}</p>
-          </button>
-        `;
-      }).join('');
-
-      const info = WEEK1_COMPACT.find(d => d.day === activeLessonDay) || WEEK1_COMPACT[0];
-      document.getElementById('home-day-pill').textContent = `Day ${info.day}`;
-      document.getElementById('home-day-status').textContent = week1CompletedDays.includes(info.day) ? '완료됨 ✓' : '학습 전';
-      document.getElementById('home-lesson-title').textContent = info.fullTitle;
-      document.getElementById('home-lesson-desc').textContent = info.desc;
-
-      const wbCount = document.getElementById('home-wordbook-count');
-      if (wbCount) wbCount.textContent = `별표(☆)로 저장한 표현 모아보기 (${savedWordbook.length}개)`;
-    }
-
-    // ==============================
-    // 6. 오늘의 수업 렌더링 (Day 1 ~ 4)
+    // 6. 오늘의 수업 렌더링 (1주차 Day 1~4 + 2~17주차 주차별 수업)
     // ==============================
     function renderLesson() {
+      const wInfo = ROADMAP_WEEKS.find(w => w.week === activeLessonWeek) || ROADMAP_WEEKS[0];
+      const stageEl = document.getElementById('lesson-week-stage');
+      const titleEl = document.getElementById('lesson-week-title');
+      if (stageEl) stageEl.textContent = wInfo.stage;
+      if (titleEl) titleEl.textContent = `${wInfo.week}주차 · ${wInfo.title}`;
+
       const dayTabs = document.getElementById('lesson-day-tabs');
-      dayTabs.innerHTML = [1, 2, 3, 4].map(d => {
-        const active = activeLessonDay === d;
-        const done = week1CompletedDays.includes(d);
-        return `
-          <button type="button" onclick="selectLessonDay(${d})"
-            class="py-2 rounded-xl text-xs font-extrabold transition ${active ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
-            Day ${d}${done ? ' ✓' : ''}
-          </button>
-        `;
-      }).join('');
-
-      const data = LESSON_DATA[activeLessonDay];
       const body = document.getElementById('lesson-body');
+      const btn = document.getElementById('complete-day-btn');
+      const stepBtn2 = document.getElementById('lstep-btn-2');
+      const stepBtn3 = document.getElementById('lstep-btn-3');
 
-      // Step 1: Day 1은 모음 5개 카드, Day 2~4는 요약 듣기 안내
-      let step1Html = '';
-      if (activeLessonDay === 1) {
-        step1Html = `
-          <div id="sec-step-1" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-            <h3 class="text-sm font-extrabold text-slate-800 mb-1">1. 모음 5개 듣기 & 대표 단어</h3>
-            <p class="text-[11px] text-slate-500 mb-3">카드를 누르면 소리가 나고, 아래에 대표 단어 설명이 표시돼요.</p>
-            <div class="grid grid-cols-5 gap-1.5 mb-3">
-              ${VOWELS.map((v, idx) => `
-                <button type="button" onclick="playVowel(${idx})"
-                  class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl py-2.5 text-center transition">
-                  <div class="text-base font-extrabold text-emerald-800">${v.char}</div>
-                  <div class="text-[10px] font-bold text-emerald-600">[${v.sound}]</div>
-                </button>
-              `).join('')}
-            </div>
-            <div id="vowel-detail" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-slate-900">A [아] · acqua (아쿠아)</span>
-                <button type="button" onclick="speakSequence(['a', 'acqua'], 600, 0.78)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
-              </div>
-              <p class="mt-1.5 text-[11px] leading-relaxed">뜻: <strong>물</strong> · ${VOWELS[0].tip}</p>
-            </div>
-          </div>
-        `;
-      } else {
-        const info = WEEK1_COMPACT.find(x => x.day === activeLessonDay);
-        step1Html = `
-          <div id="sec-step-1" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-            <h3 class="text-sm font-extrabold text-slate-800">1. 오늘의 목표 (${info.fullTitle})</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${info.desc}</p>
-          </div>
-        `;
-      }
+      if (activeLessonWeek === 1) {
+        dayTabs.classList.remove('hidden');
+        if (stepBtn2) stepBtn2.textContent = '2. 쌍자음·규칙';
+        if (stepBtn3) stepBtn3.textContent = '3. 한마디';
 
-      const step2Html = `
-        <div id="sec-step-2" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
-          <h3 class="text-sm font-extrabold text-slate-800">2. ${data.step2Title}</h3>
-          ${data.step2Items.map(item => `
-            <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-100 rounded-xl p-3">
-              <div>
-                <p class="text-sm font-extrabold text-slate-900">${item.it} <span class="text-xs font-semibold text-emerald-700">(${item.ko})</span></p>
-                <p class="text-xs font-semibold text-slate-700 mt-0.5">${item.mean}</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">${item.note}</p>
-              </div>
-              <button type="button" onclick="speakItalian('${item.it.replace(/'/g, "\\'")}', 0.85)" class="shrink-0 bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">🔊</button>
-            </div>
-          `).join('')}
-        </div>
-      `;
+        dayTabs.className = 'flex gap-1.5 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100 overflow-x-auto no-scrollbar';
+        dayTabs.innerHTML = WEEK1_COMPACT.map(item => {
+          const d = item.day;
+          const active = activeLessonDay === d;
+          const done = week1CompletedDays.includes(d);
+          return `
+            <button type="button" onclick="selectLessonDay(${d})"
+              class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold transition ${active ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+              Day ${d}${done ? ' ✓' : ''}
+            </button>
+          `;
+        }).join('');
 
-      const step3Html = `
-        <div id="sec-step-3" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
-          <h3 class="text-sm font-extrabold text-slate-800">3. ${data.step3Title}</h3>
-          ${data.step3Items.map(item => `
-            <div class="bg-slate-50 border border-slate-100 rounded-xl p-3">
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-sm font-extrabold text-slate-900">${item.it}</p>
-                <button type="button" onclick="speakItalian('${item.it.replace(/'/g, "\\'")}', 0.85)" class="shrink-0 bg-slate-800 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">🔊</button>
-              </div>
-              <p class="text-xs text-emerald-700 font-semibold mt-0.5">${item.ko}</p>
-              <p class="text-xs text-slate-700 mt-0.5">${item.mean} · <span class="text-slate-500">${item.note}</span></p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-
-      const step4Html = `
-        <div id="sec-step-4" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
-          <h3 class="text-sm font-extrabold text-slate-800">4. 미니 복습 (${data.reviews.length}문제)</h3>
-          ${data.reviews.map((r, rIdx) => `
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <p class="text-xs font-bold text-slate-800 mb-2">Q${rIdx + 1}. ${r.q}</p>
-              <div class="space-y-1.5">
-                ${r.options.map((opt, oIdx) => `
-                  <button type="button" onclick="checkMiniReview(this, ${r.answer === oIdx})"
-                    class="w-full text-left text-xs bg-white border border-slate-200 px-3 py-2 rounded-lg font-medium text-slate-700 transition">
-                    ${opt}
+        const data = LESSON_DATA[activeLessonDay];
+        let step1Html = '';
+        if (activeLessonDay === 1) {
+          step1Html = `
+            <div id="sec-step-1" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+              <h3 class="text-sm font-extrabold text-slate-800 mb-1">1. 모음 5개 듣기 & 대표 단어</h3>
+              <p class="text-[11px] text-slate-500 mb-3">카드를 누르면 소리가 나고, 아래에 대표 단어 설명이 표시돼요.</p>
+              <div class="grid grid-cols-5 gap-1.5 mb-3">
+                ${VOWELS.map((v, idx) => `
+                  <button type="button" onclick="playVowel(${idx})"
+                    class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl py-2.5 text-center transition">
+                    <div class="text-base font-extrabold text-emerald-800">${v.char}</div>
+                    <div class="text-[10px] font-bold text-emerald-600">[${v.sound}]</div>
                   </button>
                 `).join('')}
               </div>
+              <div id="vowel-detail" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-900">A [아] · acqua (아쿠아)</span>
+                  <button type="button" onclick="speakSequence(['a', 'acqua'], 600, 0.78)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
+                </div>
+                <p class="mt-1.5 text-[11px] leading-relaxed">뜻: <strong>물</strong> · ${VOWELS[0].tip}</p>
+              </div>
             </div>
-          `).join('')}
-        </div>
-      `;
+          `;
+        } else {
+          const info = WEEK1_COMPACT.find(x => x.day === activeLessonDay);
+          step1Html = `
+            <div id="sec-step-1" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+              <h3 class="text-sm font-extrabold text-slate-800">1. 오늘의 목표 (${info.fullTitle})</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${info.desc}</p>
+            </div>
+          `;
+        }
 
-      body.innerHTML = step1Html + step2Html + step3Html + step4Html;
-
-      const btn = document.getElementById('complete-day-btn');
-      const isDone = week1CompletedDays.includes(activeLessonDay);
-      btn.textContent = isDone
-        ? (activeLessonDay < 4 ? `Day ${activeLessonDay} 완료! 다음(Day ${activeLessonDay + 1})으로 이동 →` : '1주차 Day 1~4 완료! 🎉')
-        : `Day ${activeLessonDay} 수업 완료 체크하기 ✓`;
-    }
-
-    function playVowel(idx) {
-      const v = VOWELS[idx];
-      speakSequence([v.char.toLowerCase(), v.word], 600, 0.78);
-      const box = document.getElementById('vowel-detail');
-      if (box) {
-        box.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-slate-900">${v.char} [${v.sound}] · ${v.word} (${v.pron})</span>
-            <button type="button" onclick="speakSequence(['${v.char.toLowerCase()}', '${v.word}'], 600, 0.78)" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold">🔊 다시 듣기</button>
+        const step2Html = `
+          <div id="sec-step-2" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-slate-800">2. ${data.step2Title}</h3>
+            ${data.step2Items.map(item => `
+              <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-100 rounded-xl p-3">
+                <div>
+                  <p class="text-sm font-extrabold text-slate-900">${item.it} <span class="text-xs font-semibold text-emerald-700">(${item.ko})</span></p>
+                  <p class="text-xs font-semibold text-slate-700 mt-0.5">${item.mean}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${item.note}</p>
+                </div>
+                <button type="button" onclick="speakItalian('${item.it.replace(/'/g, "\\'")}', 0.85)" class="shrink-0 bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">🔊</button>
+              </div>
+            `).join('')}
           </div>
-          <p class="mt-1.5 text-[11px] leading-relaxed">뜻: <strong>${v.meaning}</strong> · ${v.tip}</p>
         `;
+
+        const step3Html = `
+          <div id="sec-step-3" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-slate-800">3. ${data.step3Title}</h3>
+            ${data.step3Items.map(item => `
+              <div class="bg-slate-50 border border-slate-100 rounded-xl p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm font-extrabold text-slate-900">${item.it}</p>
+                  <button type="button" onclick="speakItalian('${item.it.replace(/'/g, "\\'")}', 0.85)" class="shrink-0 bg-slate-800 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">🔊</button>
+                </div>
+                <p class="text-xs text-emerald-700 font-semibold mt-0.5">${item.ko}</p>
+                <p class="text-xs text-slate-700 mt-0.5">${item.mean} · <span class="text-slate-500">${item.note}</span></p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        const step4Html = `
+          <div id="sec-step-4" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-800">4. 미니 복습 (${data.reviews.length}문제)</h3>
+            ${data.reviews.map((r, rIdx) => `
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <p class="text-xs font-bold text-slate-800 mb-2">Q${rIdx + 1}. ${r.q}</p>
+                <div class="space-y-1.5">
+                  ${r.options.map((opt, oIdx) => `
+                    <button type="button" onclick="checkMiniReview(this, ${r.answer === oIdx})"
+                      class="w-full text-left text-xs bg-white border border-slate-200 px-3 py-2 rounded-lg font-medium text-slate-700 transition">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        body.innerHTML = step1Html + step2Html + step3Html + step4Html;
+
+        const isDone = week1CompletedDays.includes(activeLessonDay);
+        btn.textContent = isDone
+          ? (activeLessonDay < WEEK1_COMPACT.length ? `Day ${activeLessonDay} 완료! 다음(Day ${activeLessonDay + 1})으로 이동 →` : '핵심 Day 1~7 완료! 🎉')
+          : `Day ${activeLessonDay} 수업 완료 체크하기 ✓`;
+      } else {
+        // 2~17주차 전용 화면 (2단계부터 롤플레이 회화 포함)
+        dayTabs.classList.add('hidden');
+        if (stepBtn2) stepBtn2.textContent = '2. 핵심표현';
+        if (stepBtn3) stepBtn3.textContent = '3. 롤플레이';
+
+        const wData = getWeekLessonData(activeLessonWeek);
+        const step1Html = `
+          <div id="sec-step-1" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+            <h3 class="text-sm font-extrabold text-slate-800">1. ${activeLessonWeek}주차 학습 목표</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${wData.goal}</p>
+          </div>
+        `;
+
+        const step2Html = `
+          <div id="sec-step-2" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-slate-800">2. 핵심 단어·표현 (${wData.vocab.length}개)</h3>
+            ${wData.vocab.map(item => `
+              <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-100 rounded-xl p-3">
+                <div>
+                  <p class="text-sm font-extrabold text-slate-900">${item.it} <span class="text-xs font-semibold text-emerald-700">(${item.ko})</span></p>
+                  <p class="text-xs font-semibold text-slate-700 mt-0.5">${item.mean}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${item.note}</p>
+                </div>
+                <button type="button" onclick="speakItalian('${item.it.replace(/'/g, "\\'")}', 0.84)" class="shrink-0 bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        const step3Html = `
+          <div id="sec-step-3" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-800">3. 🎭 ${wData.roleplayTitle}</h3>
+            </div>
+            <p class="text-[11px] text-slate-500">대화 말풍선의 🔊 버튼을 눌러 상대방과 주고받듯 따라 말해보세요!</p>
+            <div class="space-y-2.5">
+              ${wData.roleplay.map(line => {
+                const isMe = line.side === 'me';
+                return `
+                  <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                    <span class="text-[10px] font-bold text-slate-500 mb-0.5 px-1">${line.speaker}</span>
+                    <div class="max-w-[92%] rounded-2xl p-3 border ${isMe ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-900 border-slate-200'}">
+                      <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs font-extrabold leading-snug">${line.it}</p>
+                        <button type="button" onclick="speakItalian('${line.it.replace(/'/g, "\\'")}', 0.84)"
+                          class="shrink-0 text-[11px] px-2 py-1 rounded-lg font-bold ${isMe ? 'bg-white/20 text-white' : 'bg-emerald-600 text-white'}">🔊</button>
+                      </div>
+                      <p class="text-[11px] mt-1 ${isMe ? 'text-emerald-100' : 'text-emerald-700'}">${line.ko}</p>
+                      <p class="text-[11px] mt-0.5 ${isMe ? 'text-white/90' : 'text-slate-600'}">${line.mean}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        const step4Html = `
+          <div id="sec-step-4" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-800">4. 미니 복습 (${wData.reviews.length}문제)</h3>
+            ${wData.reviews.map((r, rIdx) => `
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <p class="text-xs font-bold text-slate-800 mb-2">Q${rIdx + 1}. ${r.q}</p>
+                <div class="space-y-1.5">
+                  ${r.options.map((opt, oIdx) => `
+                    <button type="button" onclick="checkMiniReview(this, ${r.answer === oIdx})"
+                      class="w-full text-left text-xs bg-white border border-slate-200 px-3 py-2 rounded-lg font-medium text-slate-700 transition">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        body.innerHTML = step1Html + step2Html + step3Html + step4Html;
+
+        const isWeekDone = completedWeeks.includes(activeLessonWeek);
+        btn.textContent = isWeekDone
+          ? `${activeLessonWeek}주차 완료됨 ✓ (다시 눌러 다음 주차로 이동)`
+          : `${activeLessonWeek}주차 수업 완료 체크하기 ✓`;
       }
     }
 
@@ -781,11 +1060,29 @@
     }
 
     function completeCurrentDay() {
+      if (activeLessonWeek !== 1) {
+        if (!completedWeeks.includes(activeLessonWeek)) {
+          completedWeeks.push(activeLessonWeek);
+          localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(completedWeeks));
+          updateDDayAndProgress();
+        }
+        if (activeLessonWeek < 17) {
+          activeLessonWeek++;
+          showToast(`완료! ${activeLessonWeek}주차 수업으로 넘어갈게요 👏`);
+        } else {
+          showToast('17주 전체 로드맵을 완주했어요! 🎉');
+        }
+        renderRoadmap();
+        renderLesson();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
       if (!week1CompletedDays.includes(activeLessonDay)) {
         week1CompletedDays.push(activeLessonDay);
         localStorage.setItem(STORAGE_KEYS.week1Days, JSON.stringify(week1CompletedDays));
       }
-      if (activeLessonDay < 4) {
+      if (activeLessonDay < WEEK1_COMPACT.length) {
         const nextDay = activeLessonDay + 1;
         activeLessonDay = nextDay;
         showToast(`완료! Day ${nextDay} 수업으로 넘어갈게요 👏`);
@@ -793,7 +1090,7 @@
         renderLesson();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        showToast('1주차 핵심 수업을 모두 완료했어요! 🎉');
+        showToast('핵심 Day 1~7 수업을 모두 완료했어요! 🎉');
         renderHome();
         renderLesson();
       }
@@ -906,16 +1203,29 @@
       list.innerHTML = ROADMAP_WEEKS.map(w => {
         const done = completedWeeks.includes(w.week);
         return `
-          <button type="button" onclick="toggleWeek(${w.week})"
-            class="w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-2xl border shadow-sm transition ${done ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-slate-100'}">
-            <div>
-              <p class="text-[10px] font-bold text-emerald-700">${w.stage} · ${w.week}주차</p>
-              <p class="text-xs font-extrabold text-slate-800 mt-0.5">${w.title}</p>
-            </div>
-            <span class="text-lg shrink-0">${done ? '✅' : '⬜'}</span>
-          </button>
+          <div class="w-full flex items-center justify-between gap-2 p-3 rounded-2xl border shadow-sm transition ${done ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-slate-100'}">
+            <button type="button" onclick="toggleWeek(${w.week})" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+              <span class="text-lg shrink-0">${done ? '✅' : '⬜'}</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold text-emerald-700">${w.stage} · ${w.week}주차</p>
+                <p class="text-xs font-extrabold text-slate-800 mt-0.5 truncate">${w.title}</p>
+              </div>
+            </button>
+            <button type="button" onclick="openLessonWeek(${w.week})" class="shrink-0 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl">학습 →</button>
+          </div>
         `;
       }).join('');
+    }
+
+    function goToWeekStudy(week) {
+      // 어떤 주차든 '학습 →' 클릭 시 오늘의 수업 탭으로 이동
+      if (week >= 1 && week <= 4) {
+        activeLessonDay = week;
+      } else {
+        activeLessonDay = 1;
+      }
+      switchTab('lesson');
+      showToast(`${week}주차 · 오늘의 수업으로 이동했어요!`);
     }
 
     function toggleWeek(week) {
@@ -931,6 +1241,12 @@
 
     function startQuiz(mode = 'all') {
       quizMode = mode;
+      if (mode === 'scramble') {
+        scrambleIndex = 0;
+        scramblePicked = [];
+        prepareScramble();
+        return;
+      }
       quizPool = mode === 'all' ? [...QUIZ_BANK] : QUIZ_BANK.filter(q => q.cat === mode);
       quizIndex = 0;
       quizScore = 0;
@@ -938,71 +1254,90 @@
       renderQuizCard();
     }
 
-    function renderQuizCard() {
-      const box = document.getElementById('quiz-container');
-      if (quizIndex >= quizPool.length) {
+    function prepareScramble() {
+      const item = SCRAMBLE_BANK[scrambleIndex];
+      if (!item) {
+        const box = document.getElementById('quiz-container');
         box.innerHTML = `
           <div class="text-center py-4">
             <p class="text-2xl mb-1">🎉</p>
-            <h3 class="text-base font-extrabold text-slate-800">퀴즈 완료!</h3>
-            <p class="text-sm text-emerald-700 font-bold mt-1">${quizScore} / ${quizPool.length} 정답</p>
-            <button type="button" onclick="startQuiz('${quizMode}')" class="mt-4 bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">다시 풀기</button>
+            <h3 class="text-base font-extrabold text-slate-800">문장 순서 정렬 완료!</h3>
+            <p class="text-sm text-emerald-700 font-bold mt-1">모든 문장을 멋지게 조립했어요.</p>
+            <button type="button" onclick="startQuiz('scramble')" class="mt-4 bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">다시 도전하기</button>
           </div>
         `;
         return;
       }
-      const q = quizPool[quizIndex];
+      scramblePicked = [];
+      scramblePool = [...item.tokens].sort(() => Math.random() - 0.5);
+      renderScrambleCard();
+    }
+
+    function renderScrambleCard() {
+      const box = document.getElementById('quiz-container');
+      const item = SCRAMBLE_BANK[scrambleIndex];
       box.innerHTML = `
         <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2">
-          <span>문제 ${quizIndex + 1} / ${quizPool.length}</span>
-          <span>점수 ${quizScore}</span>
+          <span>순서 정렬 ${scrambleIndex + 1} / ${SCRAMBLE_BANK.length}</span>
+          <button type="button" onclick="speakItalian('${item.answer.replace(/'/g, "\\'")}', 0.82)" class="text-emerald-700 font-bold">🔊 힌트 듣기</button>
         </div>
-        <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${q.q}</h3>
-        <button type="button" onclick="speakItalian('${q.prompt.replace(/'/g, "\\'")}', 0.85)" class="mt-2 text-[11px] bg-slate-100 text-slate-700 font-bold px-3 py-1.5 rounded-lg">🔊 발음 듣기 (${q.prompt})</button>
-        <div class="space-y-2 mt-3">
-          ${q.options.map((opt, i) => `
-            <button type="button" onclick="answerQuiz(${i})" id="qopt-${i}" class="w-full text-left text-xs bg-slate-50 border border-slate-200 px-3 py-2.5 rounded-xl font-semibold text-slate-800">${opt}</button>
+        <h3 class="text-sm font-extrabold text-slate-900">“${item.meaning}”</h3>
+        <p class="text-[11px] text-slate-500 mt-0.5">아래 단어를 순서대로 눌러 문장을 완성해 보세요.</p>
+
+        <div id="scramble-answer-area" class="min-h-[52px] mt-3 p-2.5 rounded-xl bg-emerald-50 border border-dashed border-emerald-300 flex flex-wrap gap-1.5 items-center">
+          ${scramblePicked.length ? scramblePicked.map((t, i) => `
+            <button type="button" onclick="unpickScramble(${i})" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">${t}</button>
+          `).join('') : '<span class="text-[11px] text-emerald-700/70">여기에 문장이 만들어집니다</span>'}
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          ${scramblePool.map((t, i) => `
+            <button type="button" onclick="pickScramble(${i})" class="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg">${t}</button>
           `).join('')}
         </div>
-        <div id="quiz-explain" class="hidden mt-3 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 p-3 rounded-xl"></div>
-        <button type="button" id="quiz-next-btn" onclick="nextQuiz()" class="hidden mt-3 w-full bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">다음 문제 →</button>
+
+        <div class="mt-4 flex gap-2">
+          <button type="button" onclick="checkScramble()" class="flex-1 bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">정답 확인</button>
+          <button type="button" onclick="prepareScramble()" class="px-4 bg-slate-100 text-slate-700 text-xs font-bold py-2.5 rounded-xl">초기화</button>
+        </div>
       `;
     }
 
-    function answerQuiz(choice) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const q = quizPool[quizIndex];
-      if (choice === q.answer) {
-        quizScore++;
-        document.getElementById(`qopt-${choice}`).className = 'w-full text-left text-xs bg-emerald-100 border border-emerald-500 px-3 py-2.5 rounded-xl font-bold text-emerald-900';
-      } else {
-        document.getElementById(`qopt-${choice}`).className = 'w-full text-left text-xs bg-rose-100 border border-rose-400 px-3 py-2.5 rounded-xl font-bold text-rose-800';
-        document.getElementById(`qopt-${q.answer}`).className = 'w-full text-left text-xs bg-emerald-100 border border-emerald-500 px-3 py-2.5 rounded-xl font-bold text-emerald-900';
-      }
-      const ex = document.getElementById('quiz-explain');
-      ex.textContent = q.explain;
-      ex.classList.remove('hidden');
-      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    function pickScramble(poolIdx) {
+      const token = scramblePool.splice(poolIdx, 1)[0];
+      scramblePicked.push(token);
+      renderScrambleCard();
     }
 
-    function nextQuiz() {
-      quizIndex++;
-      quizAnswered = false;
-      renderQuizCard();
+    function unpickScramble(pickedIdx) {
+      const token = scramblePicked.splice(pickedIdx, 1)[0];
+      scramblePool.push(token);
+      renderScrambleCard();
+    }
+
+    function checkScramble() {
+      const item = SCRAMBLE_BANK[scrambleIndex];
+      const attempt = scramblePicked.join(' ');
+      if (attempt === item.answer) {
+        showToast('완벽해요! Bravo! 🎉');
+        speakItalian(item.answer, 0.85);
+        scrambleIndex++;
+        setTimeout(() => prepareScramble(), 900);
+      } else {
+        showToast('어순이 조금 달라요. 다시 눌러보세요!');
+      }
     }
 
     // 초기화
-    updateDDayAndProgress();
-    renderHome();
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-      if (window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = () => {
-          window.speechSynthesis.getVoices();
-        };
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
       }
-    }
+      activeLessonDay = getNextIncompleteDay();
+      updateDDayAndProgress();
+      renderHome();
+    });
   </script>
 </body>
 </html>
